@@ -9,7 +9,7 @@ public class Framebuffer
     private uint _fbo;
     private uint _texture;
     
-    private VertexArray _quad;
+    private VertexArray? _quad;
     
     public uint Width { get; private set; }
     public uint Height { get; private set; }
@@ -26,8 +26,7 @@ public class Framebuffer
         
         Width = width;
         Height = height;
-        
-        _quad = VertexArray.FromCommonMesh(renderer, MeshGenerator.GenQuad());
+
         _textureFilter = textureFilter;
         
         RecreateBuffers(width, height, textureFilter);
@@ -59,16 +58,8 @@ public class Framebuffer
         _renderer.GlContext.BindTexture(GLEnum.Texture2D, _texture);
         _renderer.GlContext.TexImage2D(GLEnum.Texture2D, 0, InternalFormat.Rgb, width, height, 0, PixelFormat.Rgb, GLEnum.UnsignedByte, (void*)0);
         
-        if (textureFilter == TextureFilter.Linear)
-        {
-            _renderer.GlContext.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Linear);
-            _renderer.GlContext.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Linear);
-        }
-        else
-        {
-            _renderer.GlContext.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Nearest);
-            _renderer.GlContext.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Nearest);
-        }
+        _renderer.GlContext.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, textureFilter == TextureFilter.Linear ? (int)TextureMinFilter.Linear : (int)TextureMinFilter.Nearest);
+        _renderer.GlContext.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, textureFilter == TextureFilter.Linear ? (int)TextureMagFilter.Linear : (int)TextureMagFilter.Nearest);
         
         _renderer.GlContext.FramebufferTexture2D(GLEnum.Framebuffer, FramebufferAttachment.ColorAttachment0, GLEnum.Texture2D, _texture, 0);
         
@@ -97,14 +88,15 @@ public class Framebuffer
     public void Resize(uint width, uint height)
     {
         Width = width;
-        Height = height;
-        TextureFilter currentFilter = _textureFilter;
+        Height = height; 
         
-        RecreateBuffers(width, height, currentFilter);
+        RecreateBuffers(width, height, _textureFilter);
     }
 
     public void DrawToScreen(uint windowWidth, uint windowHeight)
     {
+        _quad ??= VertexArray.FromCommonMesh(_renderer, MeshGenerator.GenQuad());
+        
         _renderer.Disable(EnableCap.DepthTest);
         
         _renderer.GlContext.Viewport(0, 0, windowWidth, windowHeight);
