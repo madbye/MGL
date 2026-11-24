@@ -13,7 +13,10 @@ public static class Easings
     // Expo
     public static double EaseInExpo(double n) => n == 0 ? 0 : Math.Pow(2, 10 * n - 10); 
     public static double EaseOutExpo(double n)  => n == 1 ? 1 : 1 - Math.Pow(2, -10 * n); 
-    public static double EaseInOutExpo(double n) => n == 0 ? 0 : n == 1 ? 1 : n < 0.5 ? Math.Pow(2, 20 * n - 10) / 2 : (2 - Math.Pow(2, -20 * n + 10)) / 2;
+    public static double EaseInOutExpo(double n) =>
+        n == 0 ? 0 : n == 1 ? 1 
+        : n < 0.5 ? Math.Pow(2, 20 * n - 10) 
+            / 2 : (2 - Math.Pow(2, -20 * n + 10)) / 2;
     
     public static double ParabolicArc(double n) => 4f * n * (1f - n);
 }
