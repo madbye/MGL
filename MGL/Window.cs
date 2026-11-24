@@ -38,6 +38,7 @@ public class Window
     { 
         _windowHandle.Initialize();
         MakeCurrent();
+        
     }
 
     public InputContext GetInputContext() => new(_windowHandle.CreateInput());
@@ -66,5 +67,10 @@ public class Window
     public (uint, uint) GetSize()
     {
         return new((uint)_windowHandle.Size.X, (uint)_windowHandle.Size.Y);
+    }
+
+    public void SetSize(uint width, uint height)
+    {
+        _windowHandle.Size = (Vector2D<int>)new Vector2D<uint>(width, height);
     }
 }

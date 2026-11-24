@@ -17,8 +17,7 @@ public static class ImageLoader
     
     public static Image LoadImage(string path, ColorComponents colorComponents, bool flipVertically = true)
     {
-        using (FileStream stream = File.OpenRead(path))
-            return LoadImage(stream, colorComponents, flipVertically);
+        using (FileStream stream = File.OpenRead(path)) return LoadImage(stream, colorComponents, flipVertically);
     }
     
     private static StbImageSharp.ColorComponents GetStbColorComponents(ColorComponents colorComponents)

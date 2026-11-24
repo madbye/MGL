@@ -31,15 +31,35 @@ public class ShaderProgram : IDisposable
 
     public void SetUniform(string name, bool value)
     {
+        Bind();
         int location = GetUniformLocation(name);
         _renderer.GlContext.Uniform1(location, value ? 1 : 0);
     }
-    public void SetUniform(string name, int value) => _renderer.GlContext.Uniform1(GetUniformLocation(name), value);
-    public void SetUniform(string name, float value) => _renderer.GlContext.Uniform1(GetUniformLocation(name), value);
-    public unsafe void SetUniform(string name, Matrix4x4 value) => _renderer.GlContext.UniformMatrix4(GetUniformLocation(name), 1, false, (float*)&value);
-    public void SetUniform(string name, Vector3 value) => _renderer.GlContext.Uniform3(GetUniformLocation(name), value);
-    public void SetUniform(string name, Color value) => _renderer.GlContext.Uniform3(GetUniformLocation(name), value.R / 255.0f, value.G / 255.0f, value.B / 255.0f);
-    
+    public void SetUniform(string name, int value)
+    {
+        Bind();
+        _renderer.GlContext.Uniform1(GetUniformLocation(name), value);
+    }
+    public void SetUniform(string name, float value)
+    {
+        Bind();
+        _renderer.GlContext.Uniform1(GetUniformLocation(name), value);
+    }
+    public unsafe void SetUniform(string name, Matrix4x4 value)
+    {
+        Bind();
+        _renderer.GlContext.UniformMatrix4(GetUniformLocation(name), 1, false, (float*)&value);
+    }
+    public void SetUniform(string name, Vector3 value)
+    {
+        Bind();
+        _renderer.GlContext.Uniform3(GetUniformLocation(name), value);
+    }
+    public void SetUniform(string name, Color value)
+    {
+        Bind();
+        _renderer.GlContext.Uniform3(GetUniformLocation(name), value.R / 255.0f, value.G / 255.0f, value.B / 255.0f);
+    }
     
     public void SetUniformTextureUnit(string name, Texture2D texture2D, byte textureUnit)
     {
