@@ -1,4 +1,5 @@
 using System.Drawing;
+using Silk.NET.Core;
 using Silk.NET.Maths;
 using Silk.NET.OpenGL;
 
@@ -41,6 +42,25 @@ public class Renderer : IDisposable
         GlContext.Clear(ClearBufferMask.DepthBufferBit);
     }
 
+    public void BlendMode(BlendMode blendMode)
+    {
+        switch (blendMode)
+        {
+            case Graphics.BlendMode.Alpha:
+                GlContext.BlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha);
+                break;
+            case Graphics.BlendMode.Additive:
+                GlContext.BlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.One);
+                break;
+            case Graphics.BlendMode.Multiplicative:
+                GlContext.BlendFunc(BlendingFactor.DstColor, BlendingFactor.Zero);
+                break;
+            case Graphics.BlendMode.Premultiplied:
+                GlContext.BlendFunc(BlendingFactor.One, BlendingFactor.OneMinusSrcAlpha);
+                break;
+        }
+    }
+    
     public void Viewport(uint x, uint y)
     {
         GlContext.Viewport(0, 0, x, y);
